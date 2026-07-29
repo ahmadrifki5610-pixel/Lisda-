@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Lisda 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(180deg,#12001f,#2d0b45,#5b21b6);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* Bintang */
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+50%{opacity:0.2;}
+}
+
+/* Amplop */
+.envelope{
+position:relative;
+width:250px;
+height:170px;
+cursor:pointer;
+transition:1s;
+}
+
+.envelope-body{
+position:absolute;
+width:100%;
+height:100%;
+background:#d8b4fe;
+border-radius:10px;
+}
+
+.flap{
+position:absolute;
+width:0;
+height:0;
+border-left:125px solid transparent;
+border-right:125px solid transparent;
+border-top:90px solid #c084fc;
+transform-origin:top;
+transition:1s;
+z-index:3;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.card{
+position:absolute;
+width:90%;
+height:130px;
+background:white;
+color:#333;
+left:5%;
+top:20px;
+border-radius:10px;
+padding:15px;
+text-align:center;
+transition:1s;
+z-index:1;
+}
+
+.open .card{
+transform:translateY(-180px);
+height:420px;
+overflow:auto;
+}
+
+.hidden{
+display:none;
+}
+
+#message{
+white-space:pre-line;
+line-height:1.8;
+font-size:17px;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:55px;
+color:#7c3aed;
+margin-bottom:10px;
+}
+
+button{
+margin-top:20px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#7c3aed;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-50px);
+opacity:1;
+}
+to{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+#result{
+display:none;
+text-align:center;
+}
+
+#result h2{
+font-size:40px;
+margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="">
+</audio>
+
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+<div class="flap"></div>
+
+<div class="envelope-body"></div>
+
+<div class="card">
+<div id="message"></div>
+
+<div id="question" class="hidden">
+<button onclick="showLove()">Maukah Kamu Memberi Kita Kesempatan Lagi? 💜</button>
+</div>
+</div>
+</div>
+
+<div id="result">
+<h2>💜 Terima Kasih 💜</h2>
+<p>
+Apa pun jawabanmu nanti,
+terima kasih karena sudah membaca isi hatiku.
+</p>
+</div>
+
+<script>
+
+// Bintang
+for(let i=0;i<120;i++){
+let star=document.createElement('div');
+star.classList.add('star');
+star.style.left=Math.random()*100+'vw';
+star.style.top=Math.random()*100+'vh';
+star.style.animationDuration=(Math.random()*3+1)+'s';
+document.body.appendChild(star);
+}
+
+const text =
+`Untuk Lisda Nada Puspita
+Dari Ahmad Rifki
+
+Aku tidak bisa mengubah apa yang sudah terjadi.
+Tapi jika hari ini aku diberi satu kesempatan lagi,
+aku ingin memperbaiki apa yang pernah kita lewatkan.
+
+Sejak pertama kali aku melihatmu kembali,
+di situlah perasaan yang pernah hilang itu muncul lagi.
+
+Bukan karena aku tidak bisa melupakan,
+tetapi karena aku masih percaya bahwa kita bisa menjadi versi yang lebih baik dari sebelumnya.
+
+Aku tidak meminta masa lalu kembali.
+Aku hanya berharap kita bisa memulai sesuatu yang baru dengan hati yang lebih dewasa.
+
+Maukah kamu memberi kita satu kesempatan lagi?`;
+
+let i=0;
+
+function openEnvelope(){
+
+document.getElementById('envelope').classList.add('open');
+
+const music=document.getElementById('music');
+
+music.play().catch(()=>{});
+
+typeWriter();
+}
+
+function typeWriter(){
+
+if(i<text.length){
+
+document.getElementById('message').innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,45);
+
+}else{
+
+document.getElementById('question').classList.remove('hidden');
+
+}
+}
+
+function showLove(){
+
+document.getElementById('envelope').style.display='none';
+
+document.getElementById('result').style.display='block';
+
+for(let i=0;i<120;i++){
+
+setTimeout(createHeart,i*30);
+
+}
+}
+
+function createHeart(){
+
+const heart=document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML='💜';
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.animationDuration=(Math.random()*3+2)+'s';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+</script>
+
+</body>
+<audio id="music" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+</html>
